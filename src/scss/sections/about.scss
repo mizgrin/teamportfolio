@@ -1,0 +1,181 @@
+/* Section 02 — Experimental About */
+.section--about {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.about {
+    &__ghost-num {
+        position: absolute;
+        right: -0.05em;
+        bottom: -0.14em;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(12rem, 26vw, 24rem);
+        line-height: 0.8;
+        letter-spacing: -0.06em;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(255, 46, 126, 0.18);
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+    }
+
+    &__grid {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        padding-block: clamp(4.75rem, 8vh, 6rem) clamp(3rem, 5vh, 4rem);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2.5rem, 5vw, 4.75rem);
+        align-items: center;
+
+        @media (min-width: 1024px) {
+            grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+            padding-top: calc(var(--header-height) + var(--admin-bar-offset) + clamp(1rem, 2.5vh, 2rem));
+            padding-bottom: clamp(1.5rem, 3vh, 2.5rem);
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.25rem, 2.4vh, 1.9rem);
+    }
+
+    &__heading {
+        max-width: 13ch;
+        text-transform: uppercase;
+    }
+
+    &__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        max-width: 50ch;
+        padding-left: 1.25rem;
+        border-left: 3px solid var(--color-accent);
+    }
+
+    &__lead {
+        font-family: var(--font-expressive);
+        font-size: var(--text-lead);
+        line-height: 1.42;
+        letter-spacing: -0.02em;
+        color: var(--color-ink);
+        font-weight: 500;
+    }
+
+    &__body {
+        color: var(--color-slate);
+        font-size: 0.95rem;
+        line-height: 1.62;
+    }
+
+    &__stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem 1.75rem;
+        margin-top: 0.5rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid var(--border-light-strong);
+    }
+
+    &__stat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    &__stat-value {
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.3vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        line-height: 1;
+        color: var(--color-ink);
+    }
+
+    &__stat:first-child &__stat-value {
+        color: var(--color-accent-deep);
+    }
+
+    &__stat-label {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--color-slate);
+    }
+
+    &__visual {
+        position: relative;
+        width: 100%;
+        max-width: 33rem;
+        margin-inline: auto;
+
+        @media (min-width: 1024px) {
+            margin-inline: 0 0;
+            justify-self: end;
+            padding-left: clamp(2rem, 4vw, 3.75rem);
+            padding-bottom: clamp(1.5rem, 3vh, 2.5rem);
+        }
+    }
+
+    &__accent-block {
+        position: absolute;
+        right: -14px;
+        top: -14px;
+        width: 42%;
+        height: 42%;
+        background-color: var(--color-accent);
+        z-index: 0;
+    }
+
+    &__figure {
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        background-color: var(--color-sand);
+
+        &--main {
+            aspect-ratio: 3 / 4;
+            max-height: 62vh;
+            width: 100%;
+        }
+
+        &--float {
+            display: none;
+            position: absolute;
+            z-index: 2;
+            left: 0;
+            bottom: 0;
+            width: 44%;
+            aspect-ratio: 3 / 4;
+            border: 8px solid var(--color-ivory);
+            box-shadow: 0 24px 55px rgba(20, 20, 22, 0.2);
+            transform: rotate(-3deg);
+
+            @media (min-width: 640px) {
+                display: block;
+            }
+        }
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s var(--ease-editorial);
+    }
+
+    &__figure:hover &__img {
+        transform: scale(1.04);
+    }
+}

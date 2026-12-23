@@ -1,0 +1,103 @@
+/* Global Layout & Accessibility Rules */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link:focus {
+    position: fixed;
+    top: calc(1rem + var(--admin-bar-offset));
+    left: 1rem;
+    z-index: 200;
+    width: auto;
+    height: auto;
+    clip: auto;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-accent);
+    color: var(--color-ivory);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* FullPage.js section integration */
+body.is-fullpage-home {
+    .fp-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .section {
+        position: relative;
+        width: 100%;
+        min-height: 100svh;
+        overflow: hidden;
+    }
+
+    .fp-overflow {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+/* Keep WP admin bar cleanly above fixed UI */
+#wpadminbar {
+    z-index: 99999;
+}
+
+/* Hide default FullPage watermark/errors cleanly if ever injected */
+.fp-watermark {
+    display: none !important;
+}
+
+/* Mobile / normal-scroll fallback for homepage */
+@media (max-width: 1023px) {
+    html.fp-enabled,
+    html.fp-enabled body {
+        overflow-y: auto !important;
+        height: auto !important;
+    }
+
+    body.is-fullpage-home .section {
+        height: auto !important;
+        min-height: auto;
+    }
+
+    body.is-fullpage-home .fp-overflow {
+        height: auto !important;
+        overflow: visible !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

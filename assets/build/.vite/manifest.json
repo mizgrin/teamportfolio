@@ -1,0 +1,30 @@
+{
+  "_navigation-Blso-88e.js": {
+    "file": "assets/navigation-Blso-88e.js",
+    "name": "navigation"
+  },
+  "src/js/home.js": {
+    "file": "assets/home-BvdBr1QR.js",
+    "name": "home",
+    "src": "src/js/home.js",
+    "isEntry": true,
+    "imports": [
+      "_navigation-Blso-88e.js"
+    ],
+    "css": [
+      "assets/home-BM5fXTZF.css"
+    ]
+  },
+  "src/js/main.js": {
+    "file": "assets/main-Cmgq1tt-.js",
+    "name": "main",
+    "src": "src/js/main.js",
+    "isEntry": true,
+    "imports": [
+      "_navigation-Blso-88e.js"
+    ],
+    "css": [
+      "assets/main-BTOjSqwS.css"
+    ]
+  }
+}

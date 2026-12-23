@@ -1,0 +1,138 @@
+/* Expressive Contemporary Sans Typography System */
+body {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-ink);
+    background-color: var(--color-obsidian);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    font-feature-settings: 'ss01' on, 'cv01' on;
+}
+
+::selection {
+    background-color: var(--color-accent);
+    color: var(--color-ivory);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+
+    &__index {
+        color: var(--color-accent-deep);
+        padding: 0.18rem 0.45rem;
+        background-color: var(--color-accent-soft);
+        border-radius: var(--radius-xs);
+    }
+
+    &__line {
+        width: 2rem;
+        height: 2px;
+        background-color: var(--color-accent);
+    }
+
+    &--light {
+        color: var(--color-stone);
+
+        .eyebrow__index {
+            color: var(--color-accent);
+            background-color: rgba(255, 46, 126, 0.16);
+        }
+    }
+}
+
+.section-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    color: var(--color-ink);
+
+    &--light {
+        color: var(--color-ivory);
+    }
+}
+
+.text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+}
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+.prose {
+    max-width: 68ch;
+    color: var(--color-slate);
+
+    p + p {
+        margin-top: 1.25rem;
+    }
+
+    h2,
+    h3,
+    h4 {
+        color: var(--color-ink);
+        margin-top: 2.5rem;
+        margin-bottom: 0.9rem;
+    }
+
+    h2 {
+        font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+    }
+
+    h3 {
+        font-size: clamp(1.25rem, 2vw, 1.65rem);
+    }
+
+    a {
+        color: var(--color-ink);
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+        text-decoration-color: var(--color-accent);
+        text-decoration-thickness: 2px;
+    }
+
+    ul,
+    ol {
+        margin-top: 1.15rem;
+        padding-left: 1.35rem;
+    }
+
+    ul {
+        list-style: disc;
+    }
+
+    ol {
+        list-style: decimal;
+    }
+
+    li + li {
+        margin-top: 0.45rem;
+    }
+
+    img {
+        margin-block: 2rem;
+    }
+}
