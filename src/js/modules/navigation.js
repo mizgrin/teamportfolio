@@ -63,7 +63,9 @@ export function initNavigation() {
     const setDrawerState = (open) => {
         drawerOpen = open;
         toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         drawer.setAttribute('aria-hidden', String(!open));
+        if (header) header.classList.toggle('is-menu-open', open);
         document.body.style.overflow = open ? 'hidden' : '';
 
         if (open) {

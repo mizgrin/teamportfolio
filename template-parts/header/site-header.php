@@ -96,7 +96,7 @@ $socials     = array_filter(
                 data-menu-toggle
                 aria-expanded="false"
                 aria-controls="mobile-drawer"
-                aria-label="<?php esc_attr_e('Toggle menu', 'team-portfolio'); ?>"
+                aria-label="<?php esc_attr_e('Open menu', 'team-portfolio'); ?>"
             >
                 <span class="menu-toggle__line"></span>
                 <span class="menu-toggle__line"></span>

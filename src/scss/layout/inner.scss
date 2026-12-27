@@ -3,7 +3,7 @@ body.is-standard-page {
     background-color: var(--color-ivory);
     color: var(--color-ink);
 
-    .site-header {
+    .site-header:not(.is-menu-open) {
         background-color: rgba(250, 246, 242, 0.88);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
