@@ -45,23 +45,22 @@ $count   = count($members);
         </header>
 
         <div class="team__grid<?php echo $count === 5 ? ' team__grid--five' : ''; ?>">
-            <?php foreach ($members as $index => $member) : ?>
-                <?php
+            <?php 
+            foreach ($members as $index => $member) :
                 $name       = (string) $member['name'];
                 $parts      = preg_split('/\s+/', trim($name)) ?: [$name];
-                $initials   = mb_strtoupper(mb_substr($parts[0], 0, 1) . (isset($parts[1]) ? mb_substr($parts[1], 0, 1) : ''));
+                $initials   = strtoupper(mb_substr($parts[0], 0, 1) . (isset($parts[1]) ? mb_substr($parts[1], 0, 1) : ''));
                 $tone_index = ($index % 3) + 1;
-                $num_label  = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
-                ?>
+                $num_label  = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);?>
                 <article class="team-card" data-team-card>
                     <figure class="team-card__figure">
                         <?php if (! empty($member['image'])) : ?>
                             <img
-                                src="<?php echo esc_url((string) $member['image']); ?>"
-                                alt="<?php echo esc_attr($name); ?>"
-                                loading="lazy"
-                                decoding="async"
-                                class="team-card__img"
+                            src="<?php echo esc_url((string) $member['image']); ?>"
+                            alt="<?php echo esc_attr($name); ?>"
+                            loading="lazy"
+                            decoding="async"
+                            class="team-card__img"
                             >
                         <?php else : ?>
                             <div class="team-card__placeholder team-card__placeholder--tone-<?php echo esc_attr((string) $tone_index); ?>" aria-hidden="true">
