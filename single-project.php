@@ -21,13 +21,13 @@ get_header();
             $post_id = get_the_ID();
             $terms   = get_the_terms($post_id, 'project_category');
             $cat     = ($terms && ! is_wp_error($terms)) ? $terms[0]->name : __('Case Study', 'team-portfolio');
-            $client     = (string) get_post_meta($post_id, '_tp_project_client', true);
-            $year       = (string) get_post_meta($post_id, '_tp_project_year', true);
-            $duration   = (string) get_post_meta($post_id, '_tp_project_duration', true);
-            $outcome    = (string) get_post_meta($post_id, '_tp_project_outcome', true);
-            $role       = (string) get_post_meta($post_id, '_tp_project_role', true);
+            $client     = (string) team_portfolio_get_meta('_tp_project_client', $post_id, '');
+            $year       = (string) team_portfolio_get_meta('_tp_project_year', $post_id, '');
+            $duration   = (string) team_portfolio_get_meta('_tp_project_duration', $post_id, '');
+            $outcome    = (string) team_portfolio_get_meta('_tp_project_outcome', $post_id, '');
+            $role       = (string) team_portfolio_get_meta('_tp_project_role', $post_id, '');
             $team_names = team_portfolio_get_project_team_names($post_id);
-            $url        = (string) get_post_meta($post_id, '_tp_project_url', true);
+            $url        = (string) team_portfolio_get_meta('_tp_project_url', $post_id, '');
             ?>
             <article id="project-<?php the_ID(); ?>" <?php post_class('case-study'); ?>>
                 <header class="inner-hero">

@@ -54,7 +54,7 @@ $socials  = array_filter(
     </div>
 
     <div class="container site-footer__bottom">
-        <span>&copy; <?php echo esc_html(gmdate('Y')); ?> <?php echo esc_html(get_bloginfo('name') ?: 'Atelier Koma'); ?>. <?php echo esc_html($note); ?></span>
+        <span>&copy; <?php echo esc_html(gmdate('Y')); ?> <?php echo esc_html(get_bloginfo('name') ?: 'Zevya'); ?>. <?php echo esc_html($note); ?></span>
         <?php if (has_nav_menu('footer')) : ?>
             <?php
             wp_nav_menu(

@@ -22,7 +22,7 @@ get_header();
                     <span class="eyebrow">
                         <span class="eyebrow__index">&mdash;</span>
                         <span class="eyebrow__line" aria-hidden="true"></span>
-                        <span><?php echo esc_html(get_bloginfo('name') ?: 'Atelier Koma'); ?></span>
+                        <span><?php echo esc_html(get_bloginfo('name') ?: 'Zevya'); ?></span>
                     </span>
                     <h1 class="inner-hero__title"><?php the_title(); ?></h1>
                 </header>

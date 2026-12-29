@@ -15,8 +15,18 @@ if (! defined('ABSPATH')) {
 
 function team_portfolio_register_post_types(): void
 {
-    // 1. Projects CPT.
-    register_post_type(
+    // If ACF 6.1+ is active and Local JSON post types exist in acf-json/, let ACF own registration
+    // so they appear cleanly under ACF -> Post Types & Taxonomies with zero duplicate warnings.
+    $has_acf_json_cpt = function_exists('acf_register_post_type')
+        && file_exists(TEAM_PORTFOLIO_DIR . '/acf-json/post_type_tp_project.json');
+
+    if ($has_acf_json_cpt) {
+        return;
+    }
+
+    // Fallback registration (when ACF is inactive or older than 6.1).
+    if (! post_type_exists('project')) {
+        register_post_type(
         'project',
         [
             'labels' => [
@@ -42,8 +52,10 @@ function team_portfolio_register_post_types(): void
             'supports'     => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
         ]
     );
+    }
 
-    register_taxonomy(
+    if (! taxonomy_exists('project_category')) {
+        register_taxonomy(
         'project_category',
         ['project'],
         [
@@ -61,9 +73,11 @@ function team_portfolio_register_post_types(): void
             'rewrite'           => ['slug' => 'project-category'],
         ]
     );
+    }
 
     // 2. Team Members CPT.
-    register_post_type(
+    if (! post_type_exists('team_member')) {
+        register_post_type(
         'team_member',
         [
             'labels' => [
@@ -89,9 +103,11 @@ function team_portfolio_register_post_types(): void
             'supports'           => ['title', 'thumbnail', 'excerpt', 'page-attributes'],
         ]
     );
+    }
 
     // 3. Services CPT (editable directly in wp-admin without paid plugins).
-    register_post_type(
+    if (! post_type_exists('service')) {
+        register_post_type(
         'service',
         [
             'labels' => [
@@ -115,6 +131,7 @@ function team_portfolio_register_post_types(): void
             'supports'           => ['title', 'excerpt', 'page-attributes'],
         ]
     );
+    }
 }
 add_action('init', 'team_portfolio_register_post_types');
 
@@ -140,13 +157,14 @@ function team_portfolio_project_column_content(string $column, int $post_id): vo
 {
     switch ($column) {
         case 'tp_client':
-            echo esc_html((string) get_post_meta($post_id, '_tp_project_client', true) ?: '—');
+            echo esc_html((string) team_portfolio_get_meta('_tp_project_client', $post_id, '') ?: '—');
             break;
         case 'tp_year':
-            echo esc_html((string) get_post_meta($post_id, '_tp_project_year', true) ?: '—');
+            echo esc_html((string) team_portfolio_get_meta('_tp_project_year', $post_id, '') ?: '—');
             break;
         case 'tp_featured':
-            echo get_post_meta($post_id, '_tp_project_featured', true) === '1'
+            $featured = team_portfolio_get_meta('_tp_project_featured', $post_id, '');
+            echo ($featured === '1' || $featured === true || $featured === 1)
                 ? '<strong>' . esc_html__('Yes', 'team-portfolio') . '</strong>'
                 : '—';
             break;
@@ -170,7 +188,7 @@ add_filter('manage_team_member_posts_columns', 'team_portfolio_team_columns');
 function team_portfolio_team_column_content(string $column, int $post_id): void
 {
     if ($column === 'tp_role') {
-        echo esc_html((string) get_post_meta($post_id, '_tp_team_role', true) ?: '—');
+        echo esc_html((string) team_portfolio_get_meta('_tp_team_role', $post_id, '') ?: '—');
     }
 }
 add_action('manage_team_member_posts_custom_column', 'team_portfolio_team_column_content', 10, 2);

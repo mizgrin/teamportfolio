@@ -6,7 +6,7 @@ Custom creative agency / team portfolio WordPress theme built with an experiment
 
 ## 1. Theme Overview
 
-- **Theme Name:** Team Portfolio (default showcase brand: `Atelier Koma`)
+- **Theme Name:** Team Portfolio (default showcase brand: `Zevya`)
 - **WordPress Compatibility:** WP `6.0+`, PHP `8.0+` (tested on PHP `8.4`)
 - **Visual Direction:** Experimental layouts, expressive contemporary sans typography with customised letterforms, confident asymmetric compositions, and creative motion
 - **Color Palette:**
@@ -60,6 +60,17 @@ define('TEAM_PORTFOLIO_VITE_DEV', true);
 
 Remove or set it to `false` before deploying, and always run `npm run build` after editing files in `src/`.
 
+### Syncing ACF Field Groups, Post Types & Taxonomies (`acf-json/`)
+All field groups, custom post types, and the `project_category` taxonomy are stored as **ACF 6.x Local JSON** inside `acf-json/` (Free ACF & ACF Pro compatible):
+
+1. Make sure **Advanced Custom Fields (ACF 6.1+)** is active in **wp-admin → Plugins**.
+2. Go to **ACF → Field Groups → Sync available** and click **Sync** on all 4 groups (`Homepage Sections & Site Settings`, `Project Details`, `Team Member Details`, `Service Details`).
+3. Go to **ACF → Post Types → Sync available** and click **Sync** on `Projects`, `Team Members`, and `Services`.
+4. Go to **ACF → Taxonomies → Sync available** and click **Sync** on `Project Categories`.
+5. Go to **Settings → Permalinks → Save Changes** once to flush `/projects/` and `/project-category/` routes.
+
+Editing any synced group/CPT in ACF UI automatically saves changes right back into `acf-json/`.
+
 ### First-Time Theme Activation
 1. Activate **Team Portfolio** in **wp-admin → Appearance → Themes**.
 2. Go to **wp-admin → Settings → Permalinks** and click **Save Changes** (also flushed automatically on theme switch) so `/projects/`, `/llms.txt`, and `/styleguide` routes work.
@@ -88,6 +99,15 @@ teamportfolio/
 ├── screenshot.jpg                   # Theme preview thumbnail in wp-admin
 ├── vite.config.js                   # Vite config (2 entries: main.js & home.js)
 ├── package.json
+├── acf-json/                        # ACF 6.x Local JSON (syncable from wp-admin -> ACF)
+│   ├── group_tp_homepage.json       # Homepage Sections & Site Settings (7 tabs, 52 fields)
+│   ├── group_tp_project_details.json# Project Details (9 fields)
+│   ├── group_tp_team_details.json   # Team Member Details (6 fields)
+│   ├── group_tp_service_details.json# Service Details (2 fields)
+│   ├── post_type_tp_project.json    # CPT: project
+│   ├── post_type_tp_team_member.json# CPT: team_member
+│   ├── post_type_tp_service.json    # CPT: service
+│   └── taxonomy_tp_project_category.json # Taxonomy: project_category
 ├── assets/
 │   ├── build/                       # Compiled Vite output + .vite/manifest.json (do not edit manually)
 │   ├── icons/                       # SVG, ICO, PNG favicons, Apple Touch icon, site.webmanifest
@@ -95,8 +115,9 @@ teamportfolio/
 ├── inc/
 │   ├── theme-setup.php              # Theme supports, image sizes, nav menus, body classes, rewrite flush
 │   ├── enqueue.php                  # Vite manifest loader, Google Fonts, localized JS config
-│   ├── custom-post-types.php        # Registers project, team_member, service CPTs & project_category
-│   ├── meta-boxes.php               # Native wp-admin meta boxes (no ACF needed)
+│   ├── custom-post-types.php        # Admin columns + fallback CPT registration (yields to ACF JSON)
+│   ├── acf-fields.php               # ACF Local JSON save/load paths, Homepage page hook & helpers
+│   ├── meta-boxes.php               # Fallback native meta boxes (auto-disabled when ACF is active)
 │   ├── template-functions.php       # Data loaders (CPTs + clean fallback defaults)
 │   ├── customizer.php               # Appearance → Customize → Portfolio Homepage panel
 │   ├── seo.php                      # SEO titles, meta descriptions, OG/Twitter, JSON-LD, favicons, /llms.txt
@@ -138,10 +159,10 @@ teamportfolio/
 The theme uses a **hybrid fallback pattern** so it looks complete immediately after activation **and** seamlessly switches to your real dashboard content once you add it:
 
 1. **Static / Editorial Sections** (Hero, About, Section Headings, Contact, Socials, SEO):
-   - Always pulled from **WordPress Customizer** (`theme_mod`) via `team_portfolio_get_option('key')` in `inc/customizer.php`.
-   - If you haven't customized a field yet, it uses the centralized default in `team_portfolio_defaults()`.
+   - Powered by **ACF** on the WordPress Page named **`Homepage`** (slug `homepage`, or your Static Front Page) via `inc/acf-fields.php`.
+   - Read in order: **ACF field on `Homepage`** → **Customizer `theme_mod` fallback** → centralized default in `team_portfolio_defaults()`.
 2. **Repeatable / Collection Sections** (Services, Featured Projects, Team Members):
-   - Pulled from **Custom Post Types** (`service`, `project`, `team_member`) via helper functions in `inc/template-functions.php`.
+   - Pulled from **Custom Post Types** (`service`, `project`, `team_member`) with all custom fields powered by **ACF** (Free & Pro compatible; native meta boxes auto-disable when ACF is active).
    - **Rule:** If at least **1 published post** exists in that CPT, the theme renders **ONLY your database posts** and stops using the defaults for that section.
    - If **0 published posts** exist in that CPT, the theme displays polished default sample data so the layout is never empty.
 

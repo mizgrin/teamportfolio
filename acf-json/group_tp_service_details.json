@@ -1,0 +1,65 @@
+{
+    "key": "group_tp_service_details",
+    "title": "Service Details",
+    "fields": [
+        {
+            "key": "field_tp_service_number",
+            "label": "Index Label",
+            "name": "_tp_service_number",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "01",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tp_service_deliverables",
+            "label": "Deliverables (comma-separated)",
+            "name": "_tp_service_deliverables",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "75",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "Brand Strategy, Visual Systems, Typography",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "service"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Service card index label and deliverable tags.",
+    "show_in_rest": 0,
+    "modified": 1798521011
+}

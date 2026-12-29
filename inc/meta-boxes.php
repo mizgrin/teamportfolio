@@ -13,6 +13,11 @@ if (! defined('ABSPATH')) {
 
 function team_portfolio_add_meta_boxes(): void
 {
+    // Yield completely to ACF when the ACF plugin is active (zero duplicate meta boxes).
+    if (function_exists('team_portfolio_has_acf') && team_portfolio_has_acf()) {
+        return;
+    }
+
     add_meta_box(
         'tp_project_details',
         __('Project Details', 'team-portfolio'),
@@ -196,6 +201,10 @@ function team_portfolio_render_service_meta_box(WP_Post $post): void
 
 function team_portfolio_save_meta_boxes(int $post_id): void
 {
+    if (function_exists('team_portfolio_has_acf') && team_portfolio_has_acf()) {
+        return;
+    }
+
     if (! isset($_POST['tp_meta_box_nonce']) || ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['tp_meta_box_nonce'])), 'tp_save_meta_box')) {
         return;
     }

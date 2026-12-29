@@ -19,6 +19,7 @@ $team_portfolio_includes = [
     'inc/theme-setup.php',
     'inc/enqueue.php',
     'inc/custom-post-types.php',
+    'inc/acf-fields.php',
     'inc/meta-boxes.php',
     'inc/template-functions.php',
     'inc/customizer.php',

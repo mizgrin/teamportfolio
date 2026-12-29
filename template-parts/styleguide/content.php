@@ -695,10 +695,10 @@ $sg_team_cards = [
                             <td>Section 03, JSON-LD <code>OfferCatalog</code>, <code>/llms.txt</code></td>
                         </tr>
                         <tr>
-                            <td><strong>Customizer</strong></td>
-                            <td><code>Portfolio Homepage</code></td>
+                            <td><strong>Homepage ACF</strong></td>
+                            <td>Page: <code>Homepage</code> / Front Page</td>
                             <td><code>tp_hero_*</code>, <code>tp_about_*</code>, <code>tp_services_*</code>, <code>tp_projects_*</code>, <code>tp_team_*</code>, <code>tp_contact_*</code>, <code>tp_social_*</code>, <code>tp_seo_*</code></td>
-                            <td>All section headings, copy, stats, contact details, SEO/OG overrides</td>
+                            <td>All section headings, copy, stats, contact details, SEO/OG overrides (via <code>inc/acf-fields.php</code>)</td>
                         </tr>
                     </tbody>
                 </table>

@@ -1,0 +1,59 @@
+{
+    "key": "taxonomy_tp_project_category",
+    "title": "Project Categories",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "project_category",
+    "object_type": [
+        "project"
+    ],
+    "advanced_configuration": true,
+    "import_source": "",
+    "import_date": "",
+    "labels": {
+        "name": "Project Categories",
+        "singular_name": "Project Category",
+        "menu_name": "Project Categories",
+        "all_items": "All Categories",
+        "edit_item": "Edit Category",
+        "view_item": "View Category",
+        "add_new_item": "Add New Category",
+        "search_items": "Search Categories"
+    },
+    "description": "Categories for Zevya portfolio case studies.",
+    "capabilities": {
+        "manage_terms": "manage_categories",
+        "edit_terms": "manage_categories",
+        "delete_terms": "manage_categories",
+        "assign_terms": "edit_posts"
+    },
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": true,
+    "rewrite": {
+        "permalink_rewrite": "custom_permalink",
+        "slug": "project-category",
+        "with_front": "1",
+        "rewrite_hierarchical": "0"
+    },
+    "query_var": "post_type_key",
+    "query_var_name": "",
+    "default_term": {
+        "default_term_enabled": "0"
+    },
+    "sort": 0,
+    "meta_box": "default",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": "",
+    "modified": 1798521011
+}

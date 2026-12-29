@@ -32,7 +32,7 @@ function team_portfolio_has_seo_plugin(): bool
 function team_portfolio_seo_brand_name(): string
 {
     $name = trim((string) get_bloginfo('name'));
-    return ($name === '' || $name === 'team-portfolio') ? 'Atelier Koma' : $name;
+    return ($name === '' || $name === 'team-portfolio') ? 'Zevya' : $name;
 }
 
 /**
@@ -488,8 +488,8 @@ function team_portfolio_output_json_ld(): void
         $post_id    = (int) get_queried_object_id();
         $team_names = team_portfolio_get_project_team_names($post_id);
         $creators   = array_map(static fn (string $n): array => ['@type' => 'Person', 'name' => $n], $team_names);
-        $client     = (string) get_post_meta($post_id, '_tp_project_client', true);
-        $scope      = (string) get_post_meta($post_id, '_tp_project_role', true);
+        $client     = (string) team_portfolio_get_meta('_tp_project_client', $post_id, '');
+        $scope      = (string) team_portfolio_get_meta('_tp_project_role', $post_id, '');
         $terms      = get_the_terms($post_id, 'project_category');
         $genre      = ($terms && ! is_wp_error($terms)) ? $terms[0]->name : '';
 
@@ -500,7 +500,7 @@ function team_portfolio_output_json_ld(): void
             'description' => $ctx['description'],
             'url'         => $ctx['url'],
             'image'       => $ctx['image'],
-            'dateCreated' => (string) get_post_meta($post_id, '_tp_project_year', true),
+            'dateCreated' => (string) team_portfolio_get_meta('_tp_project_year', $post_id, ''),
             'dateModified'=> (string) get_the_modified_date('c', $post_id),
             'creator'     => ! empty($creators) ? $creators : [['@id' => $home_url . '#organization']],
             'publisher'   => ['@id' => $home_url . '#organization'],

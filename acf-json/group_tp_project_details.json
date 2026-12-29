@@ -1,0 +1,215 @@
+{
+    "key": "group_tp_project_details",
+    "title": "Project Details",
+    "fields": [
+        {
+            "key": "field_tp_project_client",
+            "label": "Client",
+            "name": "_tp_project_client",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "e.g. Kuro Architects",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tp_project_year",
+            "label": "Year",
+            "name": "_tp_project_year",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "2026",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tp_project_duration",
+            "label": "Timeline / Duration",
+            "name": "_tp_project_duration",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "10 Weeks",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tp_project_outcome",
+            "label": "Outcome / Impact",
+            "name": "_tp_project_outcome",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "e.g. +142% Qualified Inquiries",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tp_project_role",
+            "label": "Deliverables / Scope",
+            "name": "_tp_project_role",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "Brand Identity, Web Design, Motion",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tp_project_team_ids",
+            "label": "Assigned Team Members",
+            "name": "_tp_project_team_ids",
+            "aria-label": "",
+            "type": "relationship",
+            "instructions": "Select team members who worked on this project.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "team_member"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": [],
+            "min": "",
+            "max": "",
+            "elements": [
+                "featured_image"
+            ],
+            "bidirectional": 0,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_tp_project_team_names",
+            "label": "Team Names (optional fallback)",
+            "name": "_tp_project_team_names",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Comma-separated fallback list used if no team members are selected above.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "Aarav Shrestha, Haruka Sato, Elena Novak",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_tp_project_url",
+            "label": "Live Project URL",
+            "name": "_tp_project_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "65",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "https://",
+            "default_value": ""
+        },
+        {
+            "key": "field_tp_project_featured",
+            "label": "Feature on Homepage Slider",
+            "name": "_tp_project_featured",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "35",
+                "class": "",
+                "id": ""
+            },
+            "ui": 1,
+            "default_value": 1,
+            "message": "",
+            "ui_on_text": "Yes",
+            "ui_off_text": "No"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "project"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Case study metadata, outcome, assigned team members, and homepage slider toggle.",
+    "show_in_rest": 0,
+    "modified": 1798521011
+}

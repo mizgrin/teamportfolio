@@ -13,7 +13,7 @@ if (! defined('ABSPATH')) {
 
 $site_name = get_bloginfo('name');
 if ($site_name === '' || $site_name === 'team-portfolio') {
-    $site_name = 'Atelier Koma';
+    $site_name = 'Zevya';
 }
 ?>
 <div class="page-loader" data-page-loader aria-hidden="true">

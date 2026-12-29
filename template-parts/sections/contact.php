@@ -102,7 +102,7 @@ $socials   = array_filter(
         </div>
 
         <footer class="contact__footer" data-contact-reveal>
-            <span>&copy; <?php echo esc_html(gmdate('Y')); ?> <?php echo esc_html(get_bloginfo('name') ?: 'Atelier Koma'); ?>. <?php echo esc_html($note); ?></span>
+            <span>&copy; <?php echo esc_html(gmdate('Y')); ?> <?php echo esc_html(get_bloginfo('name') ?: 'Zevya'); ?>. <?php echo esc_html($note); ?></span>
             <a href="#hero" class="contact__top-link" data-fp-link="hero">
                 <span><?php esc_html_e('Back to Top', 'team-portfolio'); ?></span>
                 <span aria-hidden="true">&uarr;</span>

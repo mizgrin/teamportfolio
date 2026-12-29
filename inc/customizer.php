@@ -68,7 +68,7 @@ function team_portfolio_defaults(): array
         'tp_contact_eyebrow'      => __('Start a Conversation', 'team-portfolio'),
         'tp_contact_heading'      => __('Let’s build something unforgettable.', 'team-portfolio'),
         'tp_contact_cta_label'    => __('Send a Brief', 'team-portfolio'),
-        'tp_contact_email'        => 'hello@atelierkoma.studio',
+        'tp_contact_email'        => 'hello@zevya.studio',
         'tp_contact_phone'        => '+81 3 5550 1842',
         'tp_contact_location'     => __('Shibuya, Tokyo & Patan, Kathmandu', 'team-portfolio'),
         'tp_social_instagram'     => 'https://instagram.com',
@@ -78,19 +78,39 @@ function team_portfolio_defaults(): array
         'tp_footer_note'          => __('All rights reserved.', 'team-portfolio'),
 
         // SEO, Social & AI Discovery
-        'tp_seo_title'            => __('Atelier Koma — Creative Agency, Brand Identity & Digital Portfolio', 'team-portfolio'),
+        'tp_seo_title'            => __('Zevya — Creative Agency, Brand Identity & Digital Portfolio', 'team-portfolio'),
         'tp_seo_description'      => __('Independent creative studio crafting bold brand identities, expressive typography, bespoke WordPress websites, and motion systems from Kathmandu & Tokyo for ambitious teams worldwide.', 'team-portfolio'),
         'tp_seo_og_image'         => '',
-        'tp_seo_twitter_handle'   => '@atelierkoma',
+        'tp_seo_twitter_handle'   => '@zevya',
         'tp_seo_disable_meta'     => '0',
     ];
 }
 
 /**
- * Helper to fetch a theme_mod with centralized fallback.
+ * Helper to fetch a homepage / global site setting.
+ *
+ * Priority:
+ *   1. ACF field on the Page named "Homepage" (or Static Front Page)
+ *   2. WordPress Customizer theme_mod fallback
+ *   3. Centralized default value
  */
 function team_portfolio_get_option(string $key): string
 {
+    if (function_exists('get_field') && function_exists('team_portfolio_get_homepage_id')) {
+        $homepage_id = team_portfolio_get_homepage_id();
+        if ($homepage_id > 0) {
+            $acf_val = get_field($key, $homepage_id);
+            if ($acf_val !== null && $acf_val !== '' && $acf_val !== []) {
+                $normalized = function_exists('team_portfolio_normalize_acf_string')
+                    ? team_portfolio_normalize_acf_string($acf_val)
+                    : (is_string($acf_val) ? $acf_val : '');
+                if ($normalized !== '') {
+                    return $normalized;
+                }
+            }
+        }
+    }
+
     $defaults = team_portfolio_defaults();
     $default  = $defaults[$key] ?? '';
     $value    = get_theme_mod($key, $default);

@@ -107,7 +107,7 @@ function team_portfolio_styleguide_title_parts(array $parts): array
 
     $brand = function_exists('team_portfolio_seo_brand_name')
         ? team_portfolio_seo_brand_name()
-        : (get_bloginfo('name') ?: 'Atelier Koma');
+        : (get_bloginfo('name') ?: 'Zevya');
 
     return [
         'title' => sprintf(__('Styleguide — %s', 'team-portfolio'), $brand),

@@ -40,7 +40,7 @@ function team_portfolio_brand_mark(): void
 
     $site_name = get_bloginfo('name');
     if ($site_name === '' || $site_name === 'team-portfolio') {
-        $site_name = 'Atelier Koma';
+        $site_name = 'Zevya';
     }
     ?>
     <a class="site-brand__link" href="<?php echo esc_url(home_url('/')); ?>" rel="home">
@@ -90,8 +90,8 @@ function team_portfolio_get_services(): array
         while ($query->have_posts()) {
             $query->the_post();
             $post_id      = get_the_ID();
-            $number       = (string) get_post_meta($post_id, '_tp_service_number', true);
-            $deliverables = (string) get_post_meta($post_id, '_tp_service_deliverables', true);
+            $number       = (string) team_portfolio_get_meta('_tp_service_number', $post_id, '');
+            $deliverables = (string) team_portfolio_get_meta('_tp_service_deliverables', $post_id, '');
             $list         = array_values(array_filter(array_map('trim', explode(',', $deliverables))));
 
             $items[] = [
@@ -141,12 +141,13 @@ function team_portfolio_get_services(): array
  */
 function team_portfolio_get_project_team_names(int $post_id): array
 {
-    $team_ids = get_post_meta($post_id, '_tp_project_team_ids', true);
+    $team_ids = team_portfolio_get_meta('_tp_project_team_ids', $post_id, []);
     $names    = [];
 
     if (is_array($team_ids) && ! empty($team_ids)) {
-        foreach ($team_ids as $member_id) {
-            $member_title = get_the_title((int) $member_id);
+        foreach ($team_ids as $member) {
+            $member_id    = $member instanceof WP_Post ? (int) $member->ID : (int) $member;
+            $member_title = $member_id > 0 ? get_the_title($member_id) : '';
             if ($member_title !== '') {
                 $names[] = $member_title;
             }
@@ -154,7 +155,7 @@ function team_portfolio_get_project_team_names(int $post_id): array
     }
 
     if (empty($names)) {
-        $raw = (string) get_post_meta($post_id, '_tp_project_team_names', true);
+        $raw = (string) team_portfolio_get_meta('_tp_project_team_names', $post_id, '');
         if ($raw !== '') {
             $names = array_values(array_filter(array_map('trim', explode(',', $raw))));
         }
@@ -206,17 +207,17 @@ function team_portfolio_get_featured_projects(): array
             $post_id = get_the_ID();
             $terms   = get_the_terms($post_id, 'project_category');
             $cat     = ($terms && ! is_wp_error($terms)) ? $terms[0]->name : __('Case Study', 'team-portfolio');
-            $image   = get_the_post_thumbnail_url($post_id, 'tp-project-large');
-            $meta_url = (string) get_post_meta($post_id, '_tp_project_url', true);
+            $image    = get_the_post_thumbnail_url($post_id, 'tp-project-large');
+            $meta_url = (string) team_portfolio_get_meta('_tp_project_url', $post_id, '');
 
             $items[] = [
                 'title'       => get_the_title(),
                 'category'    => $cat,
-                'client'      => (string) get_post_meta($post_id, '_tp_project_client', true),
-                'year'        => (string) get_post_meta($post_id, '_tp_project_year', true),
-                'duration'    => (string) get_post_meta($post_id, '_tp_project_duration', true),
-                'outcome'     => (string) get_post_meta($post_id, '_tp_project_outcome', true),
-                'role'        => (string) get_post_meta($post_id, '_tp_project_role', true),
+                'client'      => (string) team_portfolio_get_meta('_tp_project_client', $post_id, ''),
+                'year'        => (string) team_portfolio_get_meta('_tp_project_year', $post_id, ''),
+                'duration'    => (string) team_portfolio_get_meta('_tp_project_duration', $post_id, ''),
+                'outcome'     => (string) team_portfolio_get_meta('_tp_project_outcome', $post_id, ''),
+                'role'        => (string) team_portfolio_get_meta('_tp_project_role', $post_id, ''),
                 'team'        => team_portfolio_get_project_team_names($post_id),
                 'description' => has_excerpt() ? get_the_excerpt() : wp_trim_words(wp_strip_all_tags(get_the_content()), 28),
                 'image'       => $image ?: team_portfolio_asset_image('project-1.jpg'),
@@ -334,17 +335,17 @@ function team_portfolio_get_team_members(): array
             $post_id = get_the_ID();
             $socials = array_filter(
                 [
-                    'LI' => (string) get_post_meta($post_id, '_tp_team_linkedin', true),
-                    'IG' => (string) get_post_meta($post_id, '_tp_team_instagram', true),
-                    'X'  => (string) get_post_meta($post_id, '_tp_team_x', true),
-                    'WEB'=> (string) get_post_meta($post_id, '_tp_team_website', true),
+                    'LI'  => (string) team_portfolio_get_meta('_tp_team_linkedin', $post_id, ''),
+                    'IG'  => (string) team_portfolio_get_meta('_tp_team_instagram', $post_id, ''),
+                    'X'   => (string) team_portfolio_get_meta('_tp_team_x', $post_id, ''),
+                    'WEB' => (string) team_portfolio_get_meta('_tp_team_website', $post_id, ''),
                 ]
             );
 
             $items[] = [
                 'name'     => get_the_title(),
-                'role'     => (string) get_post_meta($post_id, '_tp_team_role', true) ?: __('Creative Partner', 'team-portfolio'),
-                'location' => (string) get_post_meta($post_id, '_tp_team_location', true),
+                'role'     => (string) team_portfolio_get_meta('_tp_team_role', $post_id, '') ?: __('Creative Partner', 'team-portfolio'),
+                'location' => (string) team_portfolio_get_meta('_tp_team_location', $post_id, ''),
                 'image'    => get_the_post_thumbnail_url($post_id, 'tp-team-portrait') ?: '',
                 'socials'  => $socials,
             ];
